@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratégie Digitale Complète — Agence Web 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --card-alt: #1e1e2e;
+    --border: #2a2a3a;
+    --text: #e8e6f0;
+    --muted: #8a87a0;
+    --accent-linkedin: #0A66C2;
+    --accent-insta: #E1306C;
+    --accent-tiktok: #00f2ea;
+    --accent-behance: #1769FF;
+    --accent-youtube: #FF0000;
+    --accent-twitter: #8b5cf6;
+    --accent-pinterest: #E60023;
+    --accent-google: #34A853;
+    --accent-email: #F59E0B;
+    --accent-site: #06B6D4;
+    --gold: #d4a853;
+    --red: #ef4444;
+    --green: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, rgba(139,92,246,0.04) 40%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 950px;
+    animation: fadeUp 1s ease;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--gold), #f0d080);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 650px;
+    animation: fadeUp 1.2s ease;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    animation: fadeUp 1.4s ease;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2.5s infinite;
+  }
+
+  .scroll-indicator span {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* === NAV STICKY === */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-pill {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .nav-pill:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--card);
+  }
+
+  /* === SECTIONS === */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  /* === ALERT BOX (fondamentaux) === */
+  .alert-box {
+    background: linear-gradient(135deg, rgba(212,168,83,0.06), rgba(212,168,83,0.02));
+    border: 1px solid rgba(212,168,83,0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alert-box::before {
+    content: '⚠️';
+    position: absolute;
+    top: -20px;
+    right: -10px;
+    font-size: 6rem;
+    opacity: 0.06;
+  }
+
+  .alert-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .alert-box p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* === FONDAMENTAUX GRID === */
+  .foundation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .foundation-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), border-color 0.4s;
+  }
+
+  .foundation-card:hover { transform: translateY(-6px); }
+
+  .foundation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .foundation-card[data-type="google"]::before { background: var(--accent-google); }
+  .foundation-card[data-type="google"]:hover { border-color: var(--accent-google); }
+  .foundation-card[data-type="site"]::before { background: var(--accent-site); }
+  .foundation-card[data-type="site"]:hover { border-color: var(--accent-site); }
+  .foundation-card[data-type="email"]::before { background: var(--accent-email); }
+  .foundation-card[data-type="email"]:hover { border-color: var(--accent-email); }
+
+  .foundation-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    color: #fff;
+  }
+
+  .foundation-card[data-type="google"] .foundation-icon { background: var(--accent-google); }
+  .foundation-card[data-type="site"] .foundation-icon { background: var(--accent-site); }
+  .foundation-card[data-type="email"] .foundation-icon { background: var(--accent-email); }
+
+  .foundation-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .foundation-card .priority-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(239,68,68,0.15);
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+
+  .foundation-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .checklist li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* === NETWORK CARDS === */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), border-color 0.4s;
+    cursor: default;
+  }
+
+  .card:hover { transform: translateY(-6px); }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .card[data-network="linkedin"]::before { background: var(--accent-linkedin); }
+  .card[data-network="linkedin"]:hover { border-color: var(--accent-linkedin); }
+  .card[data-network="instagram"]::before { background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .card[data-network="instagram"]:hover { border-color: var(--accent-insta); }
+  .card[data-network="tiktok"]::before { background: var(--accent-tiktok); }
+  .card[data-network="tiktok"]:hover { border-color: var(--accent-tiktok); }
+  .card[data-network="behance"]::before { background: var(--accent-behance); }
+  .card[data-network="behance"]:hover { border-color: var(--accent-behance); }
+  .card[data-network="youtube"]::before { background: var(--accent-youtube); }
+  .card[data-network="youtube"]:hover { border-color: var(--accent-youtube); }
+  .card[data-network="twitter"]::before { background: var(--accent-twitter); }
+  .card[data-network="twitter"]:hover { border-color: var(--accent-twitter); }
+  .card[data-network="pinterest"]::before { background: var(--accent-pinterest); }
+  .card[data-network="pinterest"]:hover { border-color: var(--accent-pinterest); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .card[data-network="linkedin"] .card-icon { background: var(--accent-linkedin); }
+  .card[data-network="instagram"] .card-icon { background: linear-gradient(135deg, #f09433, #dc2743, #bc1888); }
+  .card[data-network="tiktok"] .card-icon { background: #000; border: 1px solid var(--accent-tiktok); color: var(--accent-tiktok); }
+  .card[data-network="behance"] .card-icon { background: var(--accent-behance); }
+  .card[data-network="youtube"] .card-icon { background: var(--accent-youtube); }
+  .card[data-network="twitter"] .card-icon { background: var(--accent-twitter); }
+  .card[data-network="pinterest"] .card-icon { background: var(--accent-pinterest); }
+
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .card-priority {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  .priority-essential { background: rgba(212,168,83,0.15); color: var(--gold); }
+  .priority-recommended { background: rgba(139,92,246,0.15); color: #a78bfa; }
+  .priority-bonus { background: rgba(0,242,234,0.15); color: var(--accent-tiktok); }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .card-stat {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-value {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* === RECYCLING SECTION === */
+  .recycle-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .recycle-container::after {
+    content: '♻️';
+    position: absolute;
+    bottom: -30px;
+    right: -10px;
+    font-size: 10rem;
+    opacity: 0.04;
+  }
+
+  .recycle-source {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .recycle-source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--gold), #c49a3e);
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #000;
+  }
+
+  .recycle-arrows {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    letter-spacing: 10px;
+  }
+
+  .recycle-outputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .recycle-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .recycle-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+
+  .recycle-item-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .recycle-item-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .recycle-item-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* === EMPLOYEE ADVOCACY === */
+  .advocacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .advocacy-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.3s;
+  }
+
+  .advocacy-card:hover { transform: translateY(-4px); }
+
+  .advocacy-card.do { border-left: 3px solid var(--green); }
+  .advocacy-card.dont { border-left: 3px solid var(--red); }
+
+  .advocacy-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .advocacy-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .advocacy-card ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .advocacy-card.do ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .advocacy-card.dont ul li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* === FUNNEL === */
+  .funnel-section { padding: 4rem 0; }
+
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.2rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    position: relative;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+
+  .funnel-step:hover { transform: scale(1.03); }
+
+  .funnel-step:nth-child(1) {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(212,168,83,0.12), rgba(212,168,83,0.04));
+    border: 1px solid rgba(212,168,83,0.25);
+    font-size: 1.05rem;
+  }
+
+  .funnel-step:nth-child(2) {
+    width: 85%;
+    background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(139,92,246,0.04));
+    border: 1px solid rgba(139,92,246,0.25);
+  }
+
+  .funnel-step:nth-child(3) {
+    width: 68%;
+    background: linear-gradient(135deg, rgba(0,242,234,0.12), rgba(0,242,234,0.04));
+    border: 1px solid rgba(0,242,234,0.25);
+  }
+
+  .funnel-step:nth-child(4) {
+    width: 52%;
+    background: linear-gradient(135deg, rgba(225,48,108,0.12), rgba(225,48,108,0.04));
+    border: 1px solid rgba(225,48,108,0.25);
+  }
+
+  .funnel-step:nth-child(5) {
+    width: 38%;
+    background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05));
+    border: 1px solid rgba(34,197,94,0.3);
+  }
+
+  .funnel-arrow {
+    color: var(--muted);
+    font-size: 1.2rem;
+    padding: 0.3rem 0;
+  }
+
+  .funnel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .funnel-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* === PAID ADS === */
+  .ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ads-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .ads-card:hover { transform: translateY(-4px); }
+
+  .ads-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ads-card .budget {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(212,168,83,0.1);
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .ads-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .ads-card .use-case {
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* === KPIs DASHBOARD === */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+
+  .kpi-emoji {
+    font-size: 2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .kpi-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .kpi-target {
+    margin-top: 0.8rem;
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(34,197,94,0.1);
+    color: var(--green);
+  }
+
+  /* === SOCIAL PROOF === */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .proof-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .proof-card:hover { transform: translateY(-3px); }
+
+  .proof-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .proof-card h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .proof-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* === STRATEGY 4 PILLARS === */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .strategy-card:hover { transform: translateY(-4px); }
+
+  .strategy-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), #f0d080);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .strategy-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .strategy-card p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* === TIMELINE / ROADMAP === */
+  .roadmap {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--accent-tiktok), var(--accent-linkedin));
+    border-radius: 2px;
+  }
+
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding: 1.8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform 0.3s;
+  }
+
+  .roadmap-item:hover { transform: translateX(6px); }
+
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -2.55rem;
+    top: 2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--bg);
+  }
+
+  .roadmap-item:nth-child(2)::before { background: var(--accent-behance); }
+  .roadmap-item:nth-child(3)::before { background: var(--accent-tiktok); }
+  .roadmap-item:nth-child(4)::before { background: var(--accent-linkedin); }
+
+  .roadmap-time {
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .roadmap-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .roadmap-item p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(212,168,83,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .footer .cta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  .footer p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .footer-sig {
+    margin-top: 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.15);
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === SEPARATOR === */
+  .sep {
+    height: 1px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  @media (max-width: 700px) {
+    .grid, .foundation-grid, .ads-grid, .kpi-grid { grid-template-columns: 1fr; }
+    .strategy-grid, .proof-grid { grid-template-columns: 1fr; }
+    .advocacy-grid { grid-template-columns: 1fr; }
+    .card, .foundation-card { padding: 1.5rem; }
+    .section { padding: 3rem 1.2rem; }
+    .hero-stats { flex-direction: column; gap: 1rem; }
+    .sticky-nav { gap: 4px; padding: 0.6rem 1rem; }
+    .nav-pill { font-size: 0.65rem; padding: 5px 10px; }
+    .recycle-container { padding: 1.5rem; }
+    .roadmap { padding-left: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Guide Stratégique Complet — 2026</div>
+  <h1>La stratégie <span class="highlight">digitale complète</span> pour votre agence web</h1>
+  <p>Réseaux sociaux, référencement local, newsletter, publicité, KPIs — tout ce qu'un consultant en marketing digital vous recommanderait, dans un seul guide.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">7</div>
+      <div class="hero-stat-label">Réseaux analysés</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">3</div>
+      <div class="hero-stat-label">Fondamentaux</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">8</div>
+      <div class="hero-stat-label">KPIs à suivre</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    Défiler
+    <span></span>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="#fondamentaux" class="nav-pill">Fondamentaux</a>
+  <a href="#reseaux" class="nav-pill">Réseaux</a>
+  <a href="#recyclage" class="nav-pill">Recyclage</a>
+  <a href="#advocacy" class="nav-pill">Advocacy</a>
+  <a href="#preuve" class="nav-pill">Preuve sociale</a>
+  <a href="#funnel" class="nav-pill">Tunnel</a>
+  <a href="#ads" class="nav-pill">Publicité</a>
+  <a href="#kpis" class="nav-pill">KPIs</a>
+  <a href="#roadmap" class="nav-pill">Roadmap</a>
+</nav>
+
+<!-- ======================== -->
+<!-- SECTION 0: FONDAMENTAUX -->
+<!-- ======================== -->
+<section class="section" id="fondamentaux">
+  <div class="reveal">
+    <div class="section-label">00 — Avant les réseaux sociaux</div>
+    <h2 class="section-title">Les 3 fondamentaux oubliés</h2>
+    <p class="section-subtitle">Avant même de publier sur Instagram ou LinkedIn, ces 3 piliers doivent être solides. Sans eux, vos réseaux sociaux génèrent du bruit — pas du business.</p>
+  </div>
+
+  <div class="alert-box reveal">
+    <h3>⚠️ Erreur n°1 des agences web</h3>
+    <p>Se concentrer sur les réseaux sociaux sans avoir un site optimisé, un Google Business Profile actif et une stratégie email. C'est comme avoir une vitrine magnifique dans une rue sans adresse. Commencez par les fondations.</p>
+  </div>
+
+  <div class="foundation-grid">
+    <div class="foundation-card reveal" data-type="google">
+      <div class="foundation-icon">📍</div>
+      <h3>Google Business Profile</h3>
+      <div class="priority-tag">Non-négociable</div>
+      <p>Quand un prospect tape "agence web + votre ville", vous devez apparaître en premier. Les avis Google sont le critère de confiance n°1 pour les PME locales. C'est gratuit et surpuissant.</p>
+      <ul class="checklist">
+        <li>Fiche complète avec photos de l'agence et de l'équipe</li>
+        <li>Répondre à chaque avis (positif ET négatif)</li>
+        <li>Publier des posts Google régulièrement</li>
+        <li>Demander systématiquement un avis après chaque projet</li>
+        <li>Viser 50+ avis avec une note > 4.7</li>
+      </ul>
+    </div>
+
+    <div class="foundation-card reveal" data-type="site">
+      <div class="foundation-icon">🌐</div>
+      <h3>Votre site web = le hub central</h3>
+      <div class="priority-tag">Non-négociable</div>
+      <p>Tous les réseaux doivent ramener vers votre site. Un site d'agence qui ne convertit pas, c'est un cordonnier mal chaussé. Votre site doit être votre meilleur argument commercial.</p>
+      <ul class="checklist">
+        <li>Blog SEO (1 article de qualité par semaine minimum)</li>
+        <li>Études de cas détaillées avec résultats chiffrés</li>
+        <li>Landing pages par service (SEO, dev, design…)</li>
+        <li>Lead magnets : audit gratuit, checklist, templates</li>
+        <li>Temps de chargement < 2s, score Lighthouse > 90</li>
+      </ul>
+    </div>
+
+    <div class="foundation-card reveal" data-type="email">
+      <div class="foundation-icon">📧</div>
+      <h3>Newsletter & E-mail marketing</h3>
+      <div class="priority-tag">Non-négociable</div>
+      <p>L'email est le canal avec le meilleur ROI : 36€ gagnés pour chaque euro investi. Contrairement aux réseaux, votre liste email vous appartient. Un algorithme ne peut pas vous la retirer.</p>
+      <ul class="checklist">
+        <li>Lead magnet irrésistible (audit SEO gratuit, guide…)</li>
+        <li>Séquence de bienvenue automatisée (5-7 emails)</li>
+        <li>Newsletter bi-mensuelle : astuces, tendances, coulisses</li>
+        <li>Segmentation : prospects / clients / anciens clients</li>
+        <li>Taux d'ouverture cible : > 35% (niche B2B)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 1: RÉSEAUX       -->
+<!-- ======================== -->
+<section class="section" id="reseaux">
+  <div class="reveal">
+    <div class="section-label">01 — Les plateformes clés</div>
+    <h2 class="section-title">Les réseaux où investir</h2>
+    <p class="section-subtitle">Classés par priorité : essentiels d'abord, puis les accélérateurs, et enfin les bonus stratégiques.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- LinkedIn -->
+    <div class="card reveal" data-network="linkedin">
+      <div class="card-header">
+        <div class="card-icon">in</div>
+        <div>
+          <div class="card-name">LinkedIn</div>
+          <div class="card-priority priority-essential">Essentiel</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>Le réseau B2B n°1.</strong> Vos clients (dirigeants, responsables marketing, DSI) y sont tous. Publiez vos études de cas, vos réflexions sur le web et vos résultats concrets. C'est ici que se construit votre crédibilité d'expert.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Prospection B2B</span>
+        <span class="tag">Personal branding</span>
+        <span class="tag">Études de cas</span>
+        <span class="tag">Networking</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">🎯 Décideurs</span>
+          <span class="stat-label">Audience cible</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Très élevé</span>
+          <span class="stat-label">ROI potentiel</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">3-4x / sem.</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="card reveal" data-network="instagram">
+      <div class="card-header">
+        <div class="card-icon">📷</div>
+        <div>
+          <div class="card-name">Instagram</div>
+          <div class="card-priority priority-essential">Essentiel</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>Votre vitrine visuelle.</strong> Montrez vos réalisations, les coulisses de l'agence, votre équipe. Les Reels ont une portée organique massive. C'est le réseau parfait pour prouver votre sens du design et attirer les PME/TPE.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Portfolio visuel</span>
+        <span class="tag">Reels & Stories</span>
+        <span class="tag">Marque employeur</span>
+        <span class="tag">PME / TPE</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">🎨 Visuel</span>
+          <span class="stat-label">Format dominant</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Élevé</span>
+          <span class="stat-label">Engagement</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">4-5x / sem.</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Behance -->
+    <div class="card reveal" data-network="behance">
+      <div class="card-header">
+        <div class="card-icon">Bē</div>
+        <div>
+          <div class="card-name">Behance / Dribbble</div>
+          <div class="card-priority priority-essential">Essentiel</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>Votre portfolio professionnel.</strong> Les plateformes de référence pour le design web. Elles boostent votre SEO, attirent les talents créatifs et servent de preuve de compétence lorsqu'un prospect vérifie votre travail.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Portfolio détaillé</span>
+        <span class="tag">SEO backlinks</span>
+        <span class="tag">Recrutement</span>
+        <span class="tag">Crédibilité</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">🖥️ Projets</span>
+          <span class="stat-label">Format dominant</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Long terme</span>
+          <span class="stat-label">Impact</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2-3x / mois</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- YouTube -->
+    <div class="card reveal" data-network="youtube">
+      <div class="card-header">
+        <div class="card-icon">▶</div>
+        <div>
+          <div class="card-name">YouTube</div>
+          <div class="card-priority priority-recommended">Recommandé</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>L'autorité par le contenu long.</strong> Tutos, vlogs d'agence, analyses de sites, process créatifs… Le contenu vidéo éducatif vous positionne comme expert et génère des leads organiques pendant des années grâce au référencement.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Tutoriels</span>
+        <span class="tag">SEO YouTube</span>
+        <span class="tag">Contenu evergreen</span>
+        <span class="tag">Autorité</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">📹 Vidéo longue</span>
+          <span class="stat-label">Format dominant</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Durable</span>
+          <span class="stat-label">Visibilité</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">1-2x / sem.</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TikTok -->
+    <div class="card reveal" data-network="tiktok">
+      <div class="card-header">
+        <div class="card-icon">♪</div>
+        <div>
+          <div class="card-name">TikTok</div>
+          <div class="card-priority priority-recommended">Recommandé</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>Viralité et image de marque.</strong> Format court, percutant. Montrez des before/after de sites, des astuces web en 30 secondes, la vie d'agence. Idéal pour toucher les jeunes entrepreneurs et les startups. Portée organique imbattable.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Vidéo courte</span>
+        <span class="tag">Before / After</span>
+        <span class="tag">Tendances</span>
+        <span class="tag">Startups</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">🚀 Viralité</span>
+          <span class="stat-label">Superpouvoir</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Massive</span>
+          <span class="stat-label">Portée organique</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">3-5x / sem.</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- X -->
+    <div class="card reveal" data-network="twitter">
+      <div class="card-header">
+        <div class="card-icon">𝕏</div>
+        <div>
+          <div class="card-name">X (Twitter)</div>
+          <div class="card-priority priority-bonus">Bonus</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>Veille et réseau tech.</strong> Parfait pour suivre les tendances du web, interagir avec la communauté dev/design, et partager vos prises de position. Plus efficace pour le personal branding du fondateur que pour le compte de l'agence.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Veille techno</span>
+        <span class="tag">Communauté dev</span>
+        <span class="tag">Prise de position</span>
+        <span class="tag">Threads</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">💬 Texte court</span>
+          <span class="stat-label">Format dominant</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Niche</span>
+          <span class="stat-label">Audience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Quotidien</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinterest -->
+    <div class="card reveal" data-network="pinterest">
+      <div class="card-header">
+        <div class="card-icon">P</div>
+        <div>
+          <div class="card-name">Pinterest</div>
+          <div class="card-priority priority-bonus">Bonus</div>
+        </div>
+      </div>
+      <p class="card-desc">
+        <strong>SEO visuel sous-estimé.</strong> Épinglez vos maquettes, inspirations UI/UX et réalisations. Pinterest génère du trafic qualifié vers votre site pendant des mois. Particulièrement efficace si vous ciblez le e-commerce ou le lifestyle.
+      </p>
+      <div class="card-tags">
+        <span class="tag">SEO visuel</span>
+        <span class="tag">Trafic long terme</span>
+        <span class="tag">Moodboards</span>
+        <span class="tag">E-commerce</span>
+      </div>
+      <div class="card-stat">
+        <div class="stat">
+          <span class="stat-value">📌 Épingles</span>
+          <span class="stat-label">Format dominant</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">Passif</span>
+          <span class="stat-label">Type de trafic</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">5-10x / sem.</span>
+          <span class="stat-label">Fréquence idéale</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 2: RECYCLAGE     -->
+<!-- ======================== -->
+<section class="section" id="recyclage">
+  <div class="reveal">
+    <div class="section-label">02 — Produire une fois, publier partout</div>
+    <h2 class="section-title">La machine à recycler le contenu</h2>
+    <p class="section-subtitle">Un seul projet client peut alimenter tous vos canaux pendant 2 semaines. Voici comment transformer 1 contenu en 8 publications.</p>
+  </div>
+
+  <div class="recycle-container reveal">
+    <div class="recycle-source">
+      <div class="recycle-source-badge">🎬 1 projet client terminé</div>
+    </div>
+    <div class="recycle-arrows">↓ ↓ ↓ ↓ ↓</div>
+    <div class="recycle-outputs">
+      <div class="recycle-item">
+        <div class="recycle-item-icon">📝</div>
+        <div class="recycle-item-title">Post LinkedIn</div>
+        <div class="recycle-item-desc">Storytelling : problème → solution → résultat</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">🎞️</div>
+        <div class="recycle-item-title">Reel Instagram</div>
+        <div class="recycle-item-desc">Before/After en 15 sec avec musique trending</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">🎵</div>
+        <div class="recycle-item-title">TikTok</div>
+        <div class="recycle-item-desc">Timelapse de création du site + voix-off</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">🎨</div>
+        <div class="recycle-item-title">Case study Behance</div>
+        <div class="recycle-item-desc">Présentation détaillée du process complet</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">📰</div>
+        <div class="recycle-item-title">Article de blog</div>
+        <div class="recycle-item-desc">SEO : « Comment nous avons refait le site de X »</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">📌</div>
+        <div class="recycle-item-title">Épingle Pinterest</div>
+        <div class="recycle-item-desc">Mockup visuel du site avec lien vers le portfolio</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">📧</div>
+        <div class="recycle-item-title">Newsletter</div>
+        <div class="recycle-item-desc">« Ce mois-ci : retour sur notre dernier projet »</div>
+      </div>
+      <div class="recycle-item">
+        <div class="recycle-item-icon">🎥</div>
+        <div class="recycle-item-title">YouTube</div>
+        <div class="recycle-item-desc">Vlog behind the scenes du projet (5-10 min)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 3: ADVOCACY       -->
+<!-- ======================== -->
+<section class="section" id="advocacy">
+  <div class="reveal">
+    <div class="section-label">03 — Employee Advocacy</div>
+    <h2 class="section-title">Vos collaborateurs sont vos meilleurs ambassadeurs</h2>
+    <p class="section-subtitle">Un profil personnel LinkedIn génère 5 à 10x plus de portée que la page entreprise. Activez toute l'équipe.</p>
+  </div>
+
+  <div class="advocacy-grid">
+    <div class="advocacy-card do reveal">
+      <h3>✅ Ce qui fonctionne</h3>
+      <ul>
+        <li>Le fondateur publie ses réflexions et apprentissages chaque semaine</li>
+        <li>Les devs partagent des tips techniques et leurs découvertes</li>
+        <li>Les designers postent des extraits de leurs créations en cours</li>
+        <li>Chaque collaborateur commente et engage sur les posts de l'agence</li>
+        <li>Partager les coulisses humaines : team building, rituels, galères</li>
+        <li>Les commerciaux utilisent LinkedIn comme canal de prospection warm</li>
+      </ul>
+    </div>
+    <div class="advocacy-card dont reveal">
+      <h3>❌ Ce qu'il faut éviter</h3>
+      <ul>
+        <li>Forcer des messages corporate copier-coller sur tous les profils</li>
+        <li>Ne publier que sur la page entreprise et ignorer les profils perso</li>
+        <li>Automatiser sans authenticité (les gens le sentent immédiatement)</li>
+        <li>Négliger l'interaction : publier sans jamais commenter chez les autres</li>
+        <li>Avoir des profils LinkedIn incomplets ou non optimisés</li>
+        <li>Parler uniquement de soi sans jamais apporter de valeur gratuite</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 4: PREUVE SOCIALE -->
+<!-- ======================== -->
+<section class="section" id="preuve">
+  <div class="reveal">
+    <div class="section-label">04 — Preuve sociale structurée</div>
+    <h2 class="section-title">Montrez les résultats, pas juste le travail</h2>
+    <p class="section-subtitle">Les prospects n'achètent pas vos compétences, ils achètent la certitude que vous allez résoudre leur problème. La preuve sociale est votre arme n°1.</p>
+  </div>
+
+  <div class="proof-grid">
+    <div class="proof-card reveal">
+      <div class="proof-icon">🎬</div>
+      <h4>Témoignages vidéo</h4>
+      <p>Filmez vos clients satisfaits. 30 secondes face caméra > 10 paragraphes de texte. Diffusez sur tous les réseaux.</p>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-icon">📊</div>
+      <h4>Résultats chiffrés</h4>
+      <p>"+200% de trafic", "x3 le taux de conversion". Les chiffres parlent plus que les adjectifs. Intégrez-les partout.</p>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-icon">🏢</div>
+      <h4>Logos clients</h4>
+      <p>Affichez les logos de vos clients sur le site, les présentations, les posts LinkedIn. La crédibilité par association.</p>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-icon">⭐</div>
+      <h4>Avis Google</h4>
+      <p>Minimum 50 avis 5 étoiles. Demandez systématiquement après chaque projet. Répondez à chacun personnellement.</p>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-icon">🏆</div>
+      <h4>Récompenses & Awards</h4>
+      <p>Soumettez vos meilleurs sites sur Awwwards, CSS Design Awards, FWA. Même une nomination booste la crédibilité.</p>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-icon">📈</div>
+      <h4>Études de cas complètes</h4>
+      <p>Contexte → Défi → Solution → Résultats. Le format roi qui convertit les prospects hésitants en clients convaincus.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 5: FUNNEL         -->
+<!-- ======================== -->
+<section class="section" id="funnel">
+  <div class="reveal">
+    <div class="section-label">05 — Le tunnel de conversion complet</div>
+    <h2 class="section-title">Comment tout travaille ensemble</h2>
+    <p class="section-subtitle">Chaque canal a un rôle précis dans le parcours client. L'objectif : transformer un inconnu en client fidèle qui vous recommande.</p>
+  </div>
+
+  <div class="funnel-section reveal">
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-content">
+          <span>🔍 Découverte & Notoriété</span>
+          <span class="funnel-label">TikTok · Reels · Pinterest · YouTube · SEO Blog</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-content">
+          <span>🤝 Crédibilité & Confiance</span>
+          <span class="funnel-label">Behance · Instagram Feed · YouTube · Google Avis</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-content">
+          <span>💼 Engagement & Nurturing</span>
+          <span class="funnel-label">Newsletter · LinkedIn · Blog · Lead magnets</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-content">
+          <span>🎯 Prospection & Contact</span>
+          <span class="funnel-label">LinkedIn DM · Ads retargeting · E-mail ciblé</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-content">
+          <span>✅ Conversion & Fidélisation</span>
+          <span class="funnel-label">Appel · Proposition · Avis Google · Recommandation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 6: PUBLICITÉ     -->
+<!-- ======================== -->
+<section class="section" id="ads">
+  <div class="reveal">
+    <div class="section-label">06 — Publicité payante</div>
+    <h2 class="section-title">Accélérer avec un budget maîtrisé</h2>
+    <p class="section-subtitle">L'organique construit votre marque. La publicité accélère les résultats. Même 300€/mois bien placés changent la donne.</p>
+  </div>
+
+  <div class="ads-grid">
+    <div class="ads-card reveal">
+      <h3>LinkedIn Ads</h3>
+      <div class="budget">Budget : 300-800€/mois</div>
+      <p>Le ciblage le plus précis en B2B. Ciblez par poste (CEO, CMO, DSI), taille d'entreprise, secteur et localisation. Coût par lead élevé mais qualité imbattable.</p>
+      <div class="use-case">💡 « Sponsorisez votre meilleure étude de cas auprès des dirigeants PME de votre région. »</div>
+    </div>
+    <div class="ads-card reveal">
+      <h3>Meta Ads (Facebook/Instagram)</h3>
+      <div class="budget">Budget : 200-500€/mois</div>
+      <p>Retargetez les visiteurs de votre site avec vos meilleures réalisations. Le pixel Meta combiné au lookalike audience vous permet de toucher des profils similaires à vos clients existants.</p>
+      <div class="use-case">💡 « Retargetez avec un carrousel before/after les visiteurs qui ont vu votre page Services. »</div>
+    </div>
+    <div class="ads-card reveal">
+      <h3>Google Ads (Search)</h3>
+      <div class="budget">Budget : 400-1000€/mois</div>
+      <p>Captez les prospects au moment exact où ils cherchent une agence web. Le SEA en complément du SEO vous assure d'apparaître en haut des résultats sur vos mots-clés stratégiques.</p>
+      <div class="use-case">💡 « Ciblez "agence web [votre ville]", "refonte site internet", "création site e-commerce". »</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 7: KPIs           -->
+<!-- ======================== -->
+<section class="section" id="kpis">
+  <div class="reveal">
+    <div class="section-label">07 — Tableau de bord</div>
+    <h2 class="section-title">Les 8 KPIs à suivre chaque mois</h2>
+    <p class="section-subtitle">Sans mesure, pas de progrès. Voici les indicateurs qui comptent vraiment — pas les métriques de vanité.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">💰</div>
+      <div class="kpi-name">Coût par lead (CPL)</div>
+      <div class="kpi-desc">Combien coûte l'acquisition d'un prospect qualifié, par canal</div>
+      <div class="kpi-target">Cible : < 50€ en organique</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">🔄</div>
+      <div class="kpi-name">Taux de conversion</div>
+      <div class="kpi-desc">% de visiteurs qui deviennent leads, puis clients</div>
+      <div class="kpi-target">Cible : > 3% site → lead</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">👁️</div>
+      <div class="kpi-name">Portée organique</div>
+      <div class="kpi-desc">Nombre de personnes atteintes sans publicité, par réseau</div>
+      <div class="kpi-target">Croissance : +10%/mois</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">💬</div>
+      <div class="kpi-name">Taux d'engagement</div>
+      <div class="kpi-desc">Likes + commentaires + partages / portée totale</div>
+      <div class="kpi-target">Cible : > 4% LinkedIn</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">📧</div>
+      <div class="kpi-name">Taux d'ouverture email</div>
+      <div class="kpi-desc">% de destinataires qui ouvrent votre newsletter</div>
+      <div class="kpi-target">Cible : > 35%</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">🌐</div>
+      <div class="kpi-name">Trafic site web</div>
+      <div class="kpi-desc">Visites mensuelles, sources de trafic, pages les plus vues</div>
+      <div class="kpi-target">Croissance : +15%/mois</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">⭐</div>
+      <div class="kpi-name">Note Google & nb d'avis</div>
+      <div class="kpi-desc">Score moyen et nombre total d'avis sur votre fiche Google</div>
+      <div class="kpi-target">Cible : 4.8+ / 50+ avis</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-emoji">📐</div>
+      <div class="kpi-name">ROI par canal</div>
+      <div class="kpi-desc">Chiffre d'affaires généré vs. temps et argent investi par plateforme</div>
+      <div class="kpi-target">Mesure : trimestrielle</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ======================== -->
+<!-- SECTION 8: ROADMAP        -->
+<!-- ======================== -->
+<section class="section" id="roadmap">
+  <div class="reveal">
+    <div class="section-label">08 — Plan de déploiement</div>
+    <h2 class="section-title">Votre roadmap sur 6 mois</h2>
+    <p class="section-subtitle">Ne lancez pas tout en même temps. Voici l'ordre optimal pour monter en puissance progressivement sans vous épuiser.</p>
+  </div>
+
+  <div class="roadmap">
+    <div class="roadmap-item reveal">
+      <div class="roadmap-time">Mois 1-2 — Les fondations</div>
+      <h3>Google Business + Site optimisé + LinkedIn</h3>
+      <p>Créez et optimisez votre fiche Google, refondez votre site avec des études de cas et un blog, et lancez une stratégie LinkedIn avec le profil du fondateur. Mettez en place votre lead magnet et commencez à collecter des emails.</p>
+    </div>
+    <div class="roadmap-item reveal">
+      <div class="roadmap-time">Mois 2-3 — Le visuel</div>
+      <h3>Instagram + Behance + Newsletter</h3>
+      <p>Lancez votre compte Instagram avec un feed cohérent et vos premiers Reels. Publiez 3-4 projets détaillés sur Behance. Envoyez votre première newsletter. Installez le pixel Meta sur votre site.</p>
+    </div>
+    <div class="roadmap-item reveal">
+      <div class="roadmap-time">Mois 3-4 — L'accélération</div>
+      <h3>TikTok + YouTube + Premiers Ads</h3>
+      <p>Testez vos premiers TikToks (recyclez les Reels). Lancez une chaîne YouTube avec un format récurrent. Démarrez un petit budget publicitaire LinkedIn Ads + retargeting Meta.</p>
+    </div>
+    <div class="roadmap-item reveal">
+      <div class="roadmap-time">Mois 5-6 — L'optimisation</div>
+      <h3>Analyser, ajuster, scaler</h3>
+      <p>Analysez vos KPIs et doublez ce qui fonctionne. Coupez ce qui ne performe pas. Activez l'employee advocacy. Ajoutez Pinterest et X si vous avez la bande passante. Automatisez le recyclage de contenu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- === STRATEGY 4 PILLARS (conservé) === -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-label">09 — Philosophie de contenu</div>
+    <h2 class="section-title">Les 4 piliers de votre contenu</h2>
+    <p class="section-subtitle">Chaque publication doit entrer dans l'une de ces 4 catégories. C'est la recette d'un feed équilibré qui attire et convertit.</p>
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card reveal">
+      <div class="strategy-num">01</div>
+      <h3>Montrer son savoir-faire</h3>
+      <p>Publiez vos projets avec contexte : problème, solution, résultat. Before/after, timelapses de design, études de cas détaillées. 40% de votre contenu.</p>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">02</div>
+      <h3>Éduquer son audience</h3>
+      <p>Astuces web, erreurs courantes, tendances UI/UX. Un prospect qui apprend de vous finit par acheter chez vous. 30% de votre contenu.</p>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">03</div>
+      <h3>Humaniser l'agence</h3>
+      <p>Montrez l'équipe, les coulisses, les moments de vie, les galères. Les gens achètent à des humains. 20% de votre contenu.</p>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">04</div>
+      <h3>Convertir avec méthode</h3>
+      <p>Appels à l'action, offres, témoignages clients, cas de succès. Transformez l'audience en rendez-vous. 10% de votre contenu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="cta-text">Prêt à dominer votre marché ?</p>
+  <p>Commencez par les fondamentaux (Google + Site + Email), ajoutez LinkedIn + Instagram + Behance, puis accélérez. La régularité bat l'intensité.</p>
+  <div class="footer-sig">Guide stratégie digitale — Agence Web 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scrolling for nav
+  document.querySelectorAll('.nav-pill').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
